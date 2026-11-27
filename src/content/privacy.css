@@ -1,0 +1,139 @@
+/* Sarumpun Guard for WhatsApp — by Sarumpun Studio
+ * Privacy blur styles for WhatsApp Web (https://web.whatsapp.com/*)
+ */
+
+:root {
+  --sg-blur-amount: 8px;
+  --sg-blur-media-amount: 14px;
+  --sg-transition: filter 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+/* =========================================================
+   1. BLUR LAST MESSAGE (Chat List Previews)
+   ========================================================= */
+html.sg-enabled.sg-blur-last-msg [data-sg-role="last-msg"],
+html.sg-enabled.sg-blur-last-msg #pane-side [data-testid="cell-frame-secondary"] {
+  filter: blur(var(--sg-blur-amount)) !important;
+  transition: var(--sg-transition) !important;
+  will-change: filter;
+}
+
+html.sg-enabled.sg-blur-last-msg.sg-hover-reveal [data-sg-role="last-msg"]:hover,
+html.sg-enabled.sg-blur-last-msg.sg-hover-reveal #pane-side [role="listitem"]:hover [data-sg-role="last-msg"],
+html.sg-enabled.sg-blur-last-msg.sg-hover-reveal #pane-side [role="row"]:hover [data-sg-role="last-msg"],
+html.sg-enabled.sg-blur-last-msg.sg-hover-reveal #pane-side [data-testid="cell-frame-secondary"]:hover,
+html.sg-enabled.sg-blur-last-msg.sg-hover-reveal #pane-side [role="listitem"]:hover [data-testid="cell-frame-secondary"],
+html.sg-enabled.sg-blur-last-msg.sg-hover-reveal #pane-side [role="row"]:hover [data-testid="cell-frame-secondary"] {
+  filter: blur(0px) !important;
+}
+
+/* =========================================================
+   2. BLUR ACTIVE CHAT MESSAGES
+   ========================================================= */
+html.sg-enabled.sg-blur-messages #main [data-testid="msg-container"],
+html.sg-enabled.sg-blur-messages #main .message-in > div,
+html.sg-enabled.sg-blur-messages #main .message-out > div,
+html.sg-enabled.sg-blur-messages [data-sg-role="msg-bubble"] {
+  filter: blur(var(--sg-blur-amount)) !important;
+  transition: var(--sg-transition) !important;
+  will-change: filter;
+}
+
+html.sg-enabled.sg-blur-messages.sg-hover-reveal #main [data-testid="msg-container"]:hover,
+html.sg-enabled.sg-blur-messages.sg-hover-reveal #main .message-in > div:hover,
+html.sg-enabled.sg-blur-messages.sg-hover-reveal #main .message-out > div:hover,
+html.sg-enabled.sg-blur-messages.sg-hover-reveal [data-sg-role="msg-bubble"]:hover {
+  filter: blur(0px) !important;
+}
+
+/* =========================================================
+   3. BLUR CONTACT & GROUP NAMES
+   ========================================================= */
+html.sg-enabled.sg-blur-names [data-sg-role="contact-name"],
+html.sg-enabled.sg-blur-names [data-sg-role="header-name"],
+html.sg-enabled.sg-blur-names #pane-side [data-testid="cell-frame-title"],
+html.sg-enabled.sg-blur-names #main header [data-testid="conversation-info-header-chat-title"] {
+  filter: blur(var(--sg-blur-amount)) !important;
+  transition: var(--sg-transition) !important;
+  will-change: filter;
+}
+
+html.sg-enabled.sg-blur-names.sg-hover-reveal [data-sg-role="contact-name"]:hover,
+html.sg-enabled.sg-blur-names.sg-hover-reveal #pane-side [role="listitem"]:hover [data-sg-role="contact-name"],
+html.sg-enabled.sg-blur-names.sg-hover-reveal #pane-side [role="row"]:hover [data-sg-role="contact-name"],
+html.sg-enabled.sg-blur-names.sg-hover-reveal [data-sg-role="header-name"]:hover,
+html.sg-enabled.sg-blur-names.sg-hover-reveal #main header:hover [data-sg-role="header-name"],
+html.sg-enabled.sg-blur-names.sg-hover-reveal #pane-side [data-testid="cell-frame-title"]:hover,
+html.sg-enabled.sg-blur-names.sg-hover-reveal #main header [data-testid="conversation-info-header-chat-title"]:hover {
+  filter: blur(0px) !important;
+}
+
+/* =========================================================
+   4. BLUR PROFILE PHOTOS / AVATARS
+   ========================================================= */
+html.sg-enabled.sg-blur-avatars [data-sg-role="avatar"],
+html.sg-enabled.sg-blur-avatars #pane-side img[src*="pps.whatsapp.net"],
+html.sg-enabled.sg-blur-avatars #pane-side img[src*="dyn.web.whatsapp.com"],
+html.sg-enabled.sg-blur-avatars #main header img[src*="pps.whatsapp.net"],
+html.sg-enabled.sg-blur-avatars #pane-side [data-testid="default-user"],
+html.sg-enabled.sg-blur-avatars #pane-side [data-testid="default-group"],
+html.sg-enabled.sg-blur-avatars #main header [data-testid="default-user"],
+html.sg-enabled.sg-blur-avatars #main header [data-testid="default-group"] {
+  filter: blur(var(--sg-blur-amount)) !important;
+  transition: var(--sg-transition) !important;
+  will-change: filter;
+}
+
+html.sg-enabled.sg-blur-avatars.sg-hover-reveal [data-sg-role="avatar"]:hover,
+html.sg-enabled.sg-blur-avatars.sg-hover-reveal #pane-side [role="listitem"]:hover [data-sg-role="avatar"],
+html.sg-enabled.sg-blur-avatars.sg-hover-reveal #pane-side [role="row"]:hover [data-sg-role="avatar"],
+html.sg-enabled.sg-blur-avatars.sg-hover-reveal #pane-side img[src*="pps.whatsapp.net"]:hover,
+html.sg-enabled.sg-blur-avatars.sg-hover-reveal #main header img[src*="pps.whatsapp.net"]:hover,
+html.sg-enabled.sg-blur-avatars.sg-hover-reveal #main header:hover [data-sg-role="avatar"] {
+  filter: blur(0px) !important;
+}
+
+/* =========================================================
+   5. BLUR MEDIA (Photos, Videos, Stickers, Link Previews)
+   Exclude inline text emojis (img.emoji / img[data-plain-text])
+   ========================================================= */
+html.sg-enabled.sg-blur-media #main img[src^="blob:"]:not(.emoji):not([data-plain-text]),
+html.sg-enabled.sg-blur-media #main img[src^="data:image"]:not(.emoji):not([data-plain-text]),
+html.sg-enabled.sg-blur-media #main video,
+html.sg-enabled.sg-blur-media #main [data-testid="image-thumb"],
+html.sg-enabled.sg-blur-media #main [data-testid="media-url-preview"],
+html.sg-enabled.sg-blur-media #main [data-testid="sticker"],
+html.sg-enabled.sg-blur-media [data-testid="media-viewer"] img,
+html.sg-enabled.sg-blur-media [data-testid="media-viewer"] video {
+  filter: blur(var(--sg-blur-media-amount)) !important;
+  transition: var(--sg-transition) !important;
+  will-change: filter;
+}
+
+html.sg-enabled.sg-blur-media.sg-hover-reveal #main img[src^="blob:"]:not(.emoji):not([data-plain-text]):hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal #main img[src^="data:image"]:not(.emoji):not([data-plain-text]):hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal #main video:hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal #main [data-testid="image-thumb"]:hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal #main [data-testid="media-url-preview"]:hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal #main [data-testid="sticker"]:hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal [data-testid="media-viewer"] img:hover,
+html.sg-enabled.sg-blur-media.sg-hover-reveal [data-testid="media-viewer"] video:hover {
+  filter: blur(0px) !important;
+}
+
+/* =========================================================
+   6. BLUR MESSAGE INPUT BOX
+   ========================================================= */
+html.sg-enabled.sg-blur-input #main footer [contenteditable="true"],
+html.sg-enabled.sg-blur-input [data-testid="conversation-compose-box-input"] {
+  filter: blur(calc(var(--sg-blur-amount) * 0.75)) !important;
+  transition: var(--sg-transition) !important;
+}
+
+html.sg-enabled.sg-blur-input.sg-hover-reveal #main footer [contenteditable="true"]:hover,
+html.sg-enabled.sg-blur-input.sg-hover-reveal #main footer [contenteditable="true"]:focus,
+html.sg-enabled.sg-blur-input.sg-hover-reveal [data-testid="conversation-compose-box-input"]:hover,
+html.sg-enabled.sg-blur-input.sg-hover-reveal [data-testid="conversation-compose-box-input"]:focus {
+  filter: blur(0px) !important;
+}

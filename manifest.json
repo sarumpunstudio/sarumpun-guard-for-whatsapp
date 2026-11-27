@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Sarumpun Guard for WhatsApp — by Sarumpun Studio",
+  "short_name": "Sarumpun Guard",
+  "version": "1.0.0",
+  "description": "Privacy blur for WhatsApp Web: hide last message, chat, media, contact names & avatars with hover-to-reveal. By Sarumpun Studio.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Sarumpun Guard for WhatsApp — by Sarumpun Studio",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "css": [
+        "src/content/privacy.css"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-guard": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Aktifkan / Matikan Sarumpun Guard for WhatsApp (Blur Privasi)"
+    }
+  }
+}
